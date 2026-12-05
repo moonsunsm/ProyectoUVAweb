@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Publicaciones | U.V.A.{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">IDEAS QUE NOS CONECTAN</p>
+    <h1>Publicaciones de la comunidad</h1>
+    <p>Consejos, experiencias y preguntas compartidas por estudiantes.</p>
+</section>
+<form method="get" class="filter-bar">
+    <label for="carrera">Filtrar por carrera</label>
+    <input id="carrera" name="carrera" value="{{ carrera_seleccionada }}" placeholder="Ej. Informática">
+    <button class="button button-small" type="submit">Buscar</button>
+    {% if carrera_seleccionada %}<a class="text-link" href="{% url 'lista_publicaciones' %}">Limpiar</a>{% endif %}
+</form>
+<div class="post-grid">
+    {% for publicacion in publicaciones %}
+        <article class="post-card">
+            <span class="tag">{{ publicacion.career }} · {{ publicacion.topic }}</span>
+            <h2><a href="{% url 'detalle_publicacion' publicacion.pk %}">{{ publicacion.title }}</a></h2>
+            <p>{{ publicacion.resumen }}</p>
+            <div class="post-meta">Por {{ publicacion.author.username }} · {{ publicacion.created_at|date:"d/m/Y H:i" }}</div>
+            <a class="text-link" href="{% url 'detalle_publicacion' publicacion.pk %}">Leer publicación →</a>
+        </article>
+    {% empty %}
+        <div class="empty-state"><h3>No encontramos publicaciones</h3><p>Prueba con otra carrera o vuelve más tarde.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

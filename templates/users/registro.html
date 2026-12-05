@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Registro | U.V.A.{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">FORMA PARTE DE LA COMUNIDAD</p>
+        <h1>Crear una cuenta</h1>
+        <p class="muted">Comparte, aprende y conecta con otras estudiantes.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in formulario %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}
+                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            {% endfor %}
+            {% for error in formulario.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            <button class="button full" type="submit">Crear mi cuenta</button>
+        </form>
+        <p class="auth-bottom">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+    </div>
+</section>
+{% endblock %}

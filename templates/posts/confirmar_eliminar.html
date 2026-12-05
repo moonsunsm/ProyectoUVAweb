@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Eliminar publicación | U.V.A.{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">CONFIRMAR ACCIÓN</p>
+        <h1>¿Eliminar publicación?</h1>
+        <p>Vas a eliminar <strong>{{ publicacion.title }}</strong>. Esta acción no se puede deshacer.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="button button-danger full" type="submit">Sí, eliminar</button>
+        </form>
+        <p class="auth-bottom"><a href="{% url 'detalle_publicacion' publicacion.pk %}">Cancelar y volver</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Inicio | U.V.A.{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">UNIVERSIDAD · VOCES · APRENDIZAJE</p>
+        <h1>Tu experiencia universitaria también puede inspirar.</h1>
+        <p>Un espacio creado por y para estudiantes: comparte consejos, resuelve dudas y descubre experiencias de distintas carreras.</p>
+        <div class="hero-actions">
+            <a class="button" href="{% url 'lista_publicaciones' %}">Explorar publicaciones</a>
+            {% if user.is_authenticated %}
+                <a class="button button-light" href="{% url 'crear_publicacion' %}">Compartir una idea</a>
+            {% else %}
+                <a class="button button-light" href="{% url 'registro' %}">Únete a U.V.A.</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-art"><div class="art-circle">U.V.A.<small>CRECEMOS<br>EN COMUNIDAD</small></div></div>
+</section>
+<section class="section-heading">
+    <div><p class="eyebrow">LO ÚLTIMO DE LA COMUNIDAD</p><h2>Publicaciones recientes</h2></div>
+    <a href="{% url 'lista_publicaciones' %}" class="text-link">Ver todas →</a>
+</section>
+<div class="post-grid">
+    {% for publicacion in publicaciones %}
+        <article class="post-card">
+            <span class="tag">{{ publicacion.career }}</span>
+            <h3><a href="{% url 'detalle_publicacion' publicacion.pk %}">{{ publicacion.title }}</a></h3>
+            <p>{{ publicacion.resumen }}</p>
+            <div class="post-meta">Por {{ publicacion.author.username }} · {{ publicacion.created_at|date:"d/m/Y" }}</div>
+        </article>
+    {% empty %}
+        <div class="empty-state"><h3>¡Aquí comienza la comunidad!</h3><p>Aún no hay publicaciones. Sé la primera en compartir una experiencia.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

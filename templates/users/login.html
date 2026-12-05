@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión | U.V.A.{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">QUÉ BUENO TENERTE DE VUELTA</p>
+        <h1>Iniciar sesión</h1>
+        <p class="muted">Ingresa a tu espacio en la comunidad U.V.A.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            <label for="{{ form.username.id_for_label }}">Nombre de usuario</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+            <label for="{{ form.password.id_for_label }}">Contraseña</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button class="button full" type="submit">Entrar</button>
+        </form>
+        <p class="auth-bottom">¿Aún no tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p>
+    </div>
+</section>
+{% endblock %}
