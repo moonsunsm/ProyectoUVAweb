@@ -1,4 +1,4 @@
-# U.V.A. — Comunidad universitaria
+# U.V.A. — Comunidad de la Universidad de Vanguardia Americana
 
 **Autoras:** Diana Guillén · Priscila Segura
 
